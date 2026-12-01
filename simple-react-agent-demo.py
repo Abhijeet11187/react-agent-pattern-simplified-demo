@@ -62,8 +62,6 @@ builder.add_node("tools", ToolNode([multiply,add,subtract,divide]))
 builder.add_edge(START, "tool_calling_llm")
 builder.add_conditional_edges(
     "tool_calling_llm",
-    # If the latest message (result) from assistant is a tool call -> tools_condition routes to tools
-    # If the latest message (result) from assistant is a not a tool call -> tools_condition routes to END
     tools_condition,
 )
 builder.add_edge("tools", "tool_calling_llm")
